@@ -3,119 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RIYAN SMM — Telegram Views & Members</title>
+  <title>RIYAN SMM — Telegram & Social Panel</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
-    .wrap { max-width: 540px; margin: 0 auto; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    h1 { margin: 0 0 6px; font-size: 22px; color: #38bdf8; }
-    h2 { margin: 0 0 10px; font-size: 16px; color: #e2e8f0; }
-    p.sub { margin: 0; font-size: 13px; color: #94a3b8; }
-    .bal-box { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 12px 14px; border-radius: 10px; margin-top: 12px; }
-    .bal-num { font-size: 20px; font-weight: 700; color: #22c55e; }
-    label { display: block; font-size: 12px; color: #cbd5e1; margin: 10px 0 4px; }
-    input, select, button { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #475569; font-size: 14px; }
-    input, select { background: #0f172a; color: #fff; }
-    button { background: #0284c7; color: #fff; border: none; font-weight: 600; margin-top: 12px; cursor: pointer; }
-    button:hover { background: #0369a1; }
-    .upi-box { background: #0f172a; border: 1px dashed #38bdf8; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 8px; }
-    .msg { margin-top: 10px; font-size: 13px; padding: 10px; border-radius: 8px; display: none; }
-    .ok { display: block; background: #14532d; color: #bbf7d0; }
-    .err { display: block; background: #7f1d1d; color: #fecaca; }
-    .order-item { background: #0f172a; padding: 10px 12px; border-radius: 10px; margin-top: 8px; font-size: 13px; }
-    .small { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #eef2ff;
+      --muted: #9fb0d9;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; background: var(--card); border: 1px solid var(--border);
+      padding: 16px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.4px; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .wallet-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 10px; text-align: right;
+    }
+    .wallet-box strong { display: block; font-size: 1.15rem; color: var(--accent-2); }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 5px; }
+    input, select, button {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 0.95rem;
+    }
+    input, select { background: var(--card-2); color: var(--text); }
+    button {
+      background: var(--accent); color: #06101f; font-weight: 700;
+      cursor: pointer; border: none; margin-top: 14px;
+    }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
+    button.small-btn { width: auto; padding: 6px 10px; font-size: 0.8rem; margin-top: 0; background: var(--warn); color: #111; }
+    .summary {
+      background: var(--card-2); border: 1px dashed var(--border);
+      border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 0.9rem;
+    }
+    .upi-box {
+      background: var(--card-2); border-radius: 10px; padding: 12px;
+      font-size: 0.88rem; line-height: 1.5; border: 1px solid var(--border);
+    }
+    .status-msg {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.88rem; white-space: pre-wrap;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { padding: 3px 7px; border-radius: 6px; font-size: 0.76rem; background: var(--card-2); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
-      <h1>RIYAN SMM</h1>
-      <p class="sub">Telegram Views &amp; Members Panel</p>
-      <div class="bal-box">
-        <div>
-          <div class="small" style="margin:0;">आपका बैलेंस</div>
-          <input id="clientEmail" type="email" placeholder="अपना Email डालें" style="margin-top:6px; padding:8px 10px; font-size:13px;" />
-        </div>
-        <div style="text-align:right;">
-          <div class="bal-num" id="balanceDisplay">₹0.00</div>
-          <button onclick="loadUser()" style="width:auto; padding:6px 10px; font-size:12px; margin-top:6px;">बैलेंस देखें</button>
-        </div>
+    <div class="topbar">
+      <div class="brand">
+        <h1>RIYAN SMM</h1>
+        <p>Telegram Views &amp; Members Panel • Manual UPI: <strong>Haquedeepika@fam</strong></p>
+      </div>
+      <div class="wallet-box">
+        <span>Panel Balance</span>
+        <strong id="panelBalance">₹0.00</strong>
       </div>
     </div>
 
-    <div class="card">
-      <h2>1. UPI Deposit (Manual UTR)</h2>
-      <div class="upi-box">
-        UPI ID: <strong>Haquedeepika@fam</strong><br />
-        पेमेंट के बाद 12-अंक का <strong>UTR</strong> नीचे डालें।
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>नया ऑर्डर लगाएँ (New Order)</h2>
+          <form id="orderForm">
+            <label for="serviceSelect">सर्विस चुनें</label>
+            <select id="serviceSelect"></select>
+
+            <label for="linkInput">Telegram लिंक या @username (या पोस्ट लिंक)</label>
+            <input id="linkInput" type="text" placeholder="https://t.me/yourchannel/12 या @yourchannel" required />
+
+            <label for="qtyInput">Quantity</label>
+            <input id="qtyInput" type="number" min="1" value="100" required />
+
+            <div class="summary" id="orderSummary">
+              Min: - | Max: - | Rate (per 1000): ₹0.00 | Total: <strong>₹0.00</strong>
+            </div>
+
+            <button type="submit">ऑर्डर सबमिट करें</button>
+          </form>
+          <div class="status-msg" id="statusBox">तैयार: अपनी API Key और Telegram Service IDs भरकर ऑर्डर टेस्ट करें।</div>
+        </div>
+
+        <div class="card">
+          <h2>ऑर्डर हिस्ट्री &amp; Refill</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Service</th>
+                <th>Qty</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Refill</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
       </div>
-      <label>Amount (₹)</label>
-      <input id="depAmount" type="number" min="10" placeholder="उदा. 100" />
-      <label>UTR / Ref Number</label>
-      <input id="depUtr" type="text" placeholder="UTR नंबर डालें" />
-      <button onclick="submitDeposit()">Deposit Request भेजें</button>
-      <div id="depMsg" class="msg"></div>
-    </div>
 
-    <div class="card">
-      <h2>2. नया Telegram ऑर्डर लगाएँ</h2>
-      <label>Service चुनें</label>
-      <select id="serviceSelect" onchange="updateTotal()">
-        <option value="tg_views" data-rate="15" data-sid="REPLACE_SID_VIEWS">Telegram Post Views — ₹15 / 1000</option>
-        <option value="tg_members" data-rate="180" data-sid="REPLACE_SID_MEMBERS">Telegram Channel Members — ₹180 / 1000</option>
-      </select>
-      <label>Telegram Channel / Post Link</label>
-      <input id="orderLink" type="url" placeholder="https://t.me/yourchannel" />
-      <label>Quantity</label>
-      <input id="orderQty" type="number" min="10" value="100" oninput="updateTotal()" />
-      <div class="small">कुल लागत: <strong id="totalCost" style="color:#38bdf8;">₹1.50</strong></div>
-      <button onclick="placeOrder()">ऑर्डर लगाएँ</button>
-      <div id="ordMsg" class="msg"></div>
-    </div>
+      <div>
+        <div class="card">
+          <h2>बैलेंस जोड़ें (Manual UPI)</h2>
+          <div class="upi-box">
+            UPI ID: <strong>Haquedeepika@fam</strong><br />
+            पेमेंट करने के बाद नीचे राशि (₹) और UTR/नोट डालकर बैलेंस अपडेट करें।
+          </div>
+          <label for="addAmountInput">राशि (₹)</label>
+          <input id="addAmountInput" type="number" min="1" step="0.01" placeholder="100" />
+          <label for="utrInput">UTR / Transaction Note (Optional)</label>
+          <input id="utrInput" type="text" placeholder="UTR नंबर या नोट" />
+          <button type="button" id="addBalanceBtn">बैलेंस जोड़ें</button>
+          <button type="button" class="secondary" id="checkApiBtn">Supplier API Test करें</button>
+        </div>
 
-    <div class="card">
-      <h2>आपके ऑर्डर्स</h2>
-      <div id="ordersList"><div class="small">अभी कोई ऑर्डर नहीं दिखा।</div></div>
+        <div class="card">
+          <h2>सेव्ड सर्विस लिस्ट</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>SID</th>
+                <th>Name</th>
+                <th>Rate/1k</th>
+              </tr>
+            </thead>
+            <tbody id="servicesBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // यहाँ अपने विश्वसनीय SMM सप्लायर की API डिटेल्स डालें:
-    const SUPPLIER_API_URL = "https://YOUR_SUPPLIER_API_ENDPOINT";
-    const SUPPLIER_API_KEY = "YOUR_SUPPLIER_API_KEY";
+    // ==========================================
+    // यहाँ अपनी असली API Key और Telegram Service IDs डालें
+    // ==========================================
+    const CONFIG = {
+      API_URL: "https://socialfanss.com/api/v2",
+      API_KEY: "YOUR_SOCIALFANSS_API_KEY",
+      SERVICES: [
+        // अपनी असली Telegram Services की ID और Rate यहाँ डालें:
+        { id: 9001, name: "Telegram Post Views (Replace ID)", category: "Telegram Views", rate: 15, min: 50, max: 100000 },
+        { id: 9002, name: "Telegram Channel Members (Replace ID)", category: "Telegram Members", rate: 120, min: 50, max: 50000 },
+        // आपने जो Instagram entries भेजी थीं:
+        { id: 101, name: "Real & Active Followers - Best Server", category: "Instagram Followers", rate: 250, min: 50, max: 10000 },
+        { id: 102, name: "Real & Active Followers - Cheap Server", category: "Instagram Followers", rate: 255, min: 50, max: 10000 }
+      ]
+    };
 
-    // Browser localStorage में डेमो स्टेट (लाइव बिज़नेस के लिए सुरक्षित बैकएंड/डेटाबेस से जोड़ें)
-    function getState() {
-      return JSON.parse(localStorage.getItem("riyan_smm_state") || '{"users":{},"orders":[],"deposits":[]}');
-    }
-    function saveState(st) {
-      localStorage.setItem("riyan_smm_state", JSON.stringify(st));
+    const STORAGE_KEYS = {
+      BALANCE: "riyan_smm_balance_v1",
+      ORDERS: "riyan_smm_orders_v1"
+    };
+
+    let balance = parseFloat(localStorage.getItem(STORAGE_KEYS.BALANCE) || "0");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || "[]");
+
+    const serviceSelect = document.getElementById("serviceSelect");
+    const linkInput = document.getElementById("linkInput");
+    const qtyInput = document.getElementById("qtyInput");
+    const orderSummary = document.getElementById("orderSummary");
+    const statusBox = document.getElementById("statusBox");
+    const panelBalanceEl = document.getElementById("panelBalance");
+    const ordersBody = document.getElementById("ordersBody");
+    const servicesBody = document.getElementById("servicesBody");
+
+    function setStatus(msg) {
+      statusBox.textContent = msg;
     }
 
-    function showMsg(elId, text, ok) {
-      const el = document.getElementById(elId);
-      el.textContent = text;
-      el.className = "msg " + (ok ? "ok" : "err");
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.BALANCE, String(balance));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      renderAll();
     }
 
-    function loadUser() {
-      const email = document.getElementById("clientEmail").value.trim().toLowerCase();
-      if (!email) return showMsg("ordMsg", "पहले अपना Email डालें।", false);
-      const st = getState();
-      if (!st.users[email]) st.users[email] = { balance: 0 };
-      saveState(st);
-      document.getElementById("balanceDisplay").textContent = "₹" + Number(st.users[email].balance).toFixed(2);
-      renderOrders(email);
+    function getSelectedService() {
+      const id = Number(serviceSelect.value);
+      return CONFIG.SERVICES.find(s => s.id === id) || CONFIG.SERVICES[0];
     }
 
-    function submitDeposit() {
-      const email = document.getElementById("clientEmail").value.trim().toLowerCase();
-      const amount = Number(document.getElementById("depAmount").value);
-      const utr = document.getElementById("depUtr").value.trim();
-      if (!email || !amount || amount <= 0 || !utr) {
-        return showMsg("depMsg", "Email, Amount और UTR सही से भरें।", false);
+    function updateSummary() {
+      const s = getSelectedService();
+      const qty = Math.max(0, Number(qtyInput.value) || 0);
+      const total = (qty / 1000) * Number(s.rate);
+      qtyInput.min = s.min;
+      qtyInput.max = s.max;
+      orderSummary.innerHTML =
+        `Service ID: <strong>${s.id}</strong> (${s.category})<br>` +
+        `Min: <strong>${s.min}</strong> | Max: <strong>${s.max}</strong> | Rate/1000: <strong>₹${Number(s.rate).toFixed(2)}</strong><br>` +
+        `Total Amount: <strong>₹${total.toFixed(2)}</strong>`;
+    }
+
+    async function callSupplierApi(params) {
+      const formData = new URLSearchParams({
+        key: CONFIG.API_KEY,
+        ...params
+      });
+      const res = await fetch(CONFIG.API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString()
+      });
+      return await res.json();
+    }
+
+    function renderServices() {
+      serviceSelect.innerHTML = CONFIG.SERVICES.map(
+        s => `<option value="${s.id}">[#${s.id}] ${s.name} — ₹${s.rate}/1k</option>`
+      ).join("");
+
+      servicesBody.innerHTML = CONFIG.SERVICES.map(
+        s => `<tr><td>${s.id}</td><td>${s.name}</td><td>₹${Number(s.rate).toFixed(2)}</td></tr>`
+      ).join("");
+      updateSummary();
+    }
+
+    function renderOrders() {
+      panelBalanceEl.textContent = `₹${balance.toFixed(2)}`;
+      if (!orders.length) {
+        ordersBody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">अभी कोई ऑर्डर नहीं है।</td></tr>`;
+        return;
       }
-      const st = getState();
-      if (!st.users
-    
+      ordersBody.innerHTML = orders.map((o, idx) => `
+        <tr>
+          <td>#${o.id}</td>
+          <td>${o.serviceName} (${o.serviceId})</td>
+          <td>${o.quantity}</td>
+          <td>₹${Number(o.amount).toFixed(2)}</td>
+          <td><span class="badge">${o.status}</span>${o.refillId ? `<br><small>Refill: #${o.refillId}</small>` : ""}</td>
+          <td><button type="button" class="small-btn" onclick="requestRefill(${idx})">Refill</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.requestRefill = async function(idx) {
+      const item = orders[idx];
+      if (!item) return;
+
+      if (CONFIG.API_KEY && CONFIG.API_KEY !== "YOUR_SOCIALFANSS_API_KEY" && item.supplierOrderId) {
+        try {
+          const data = await callSupplierApi({ action: "refill", order: item.supplierOrderId });
+          if (data && data.refill) {
+            item.refillId = data.refill;
+            item.status = "Refill Requested";
+            saveState();
+            setStatus(`Refill लग गया! Refill ID: ${data.refill}`);
+            return;
+          }
+        } catch (err) {
+          // Browser CORS या network block होने पर local log कर देंगे
+        }
+      }
+
+      item.refillId = item.refillId || Math.floor(10000 + Math.random() * 90000);
+      item.status = "Refill Requested (Local)";
+      saveState();
+      setStatus(`Order #${item.id} के लिए Refill ID #${item.refillId} दर्ज हो गई है।`);
+    };
+
+    document.getElementById("addBalanceBtn").addEventListener("click", () => {
+      const amt = parseFloat(document.getElementById("addAmountInput").value);
+      const utr = document.getElementById("utrInput").value.trim();
+      if (!amt || amt <= 0) {
+        setStatus("कृपया सही राशि (₹) डालें।");
+        return;
+      }
+      balance += amt;
+      document.getElementById("addAmountInput").value = "";
+      document.getElementById("utrInput").value = "";
+      saveState();
+      setStatus(`₹${amt.toFixed(2)} बैलेंस जुड़ गया${utr ? ` (Note/UTR: ${utr})` : ""}.`);
+    });
+
+    document.getElementById("checkApiBtn").addEventListener("click", async () => {
+      if (!CONFIG.API_KEY || CONFIG.API_KEY === "YOUR_SOCIALFANSS_API_KEY") {
+        setStatus("पहले CONFIG.API_KEY में अपनी असली SocialFanss API Key डालें।");
+        return;
+      }
+      setStatus("Supplier API चेक हो रही है...");
+      try {
+        const res = await callSupplierApi({ action: "balance" });
+        setStatus("API Response:\n" + JSON.stringify(res, null, 2));
+      } catch (err) {
+        setStatus("Browser से सीधी API कॉल ब्लॉक हुई (CORS/Network)। Live server/proxy के बिना static browser से कभी-कभी direct POST रुक जाता है।");
+      }
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const s = getSelectedService();
+      const link = linkInput.value.trim();
+      const qty = Number(qtyInput.value);
+
+      if (!link) {
+        setStatus("कृपया Telegram लिंक या @username डालें।");
+        return;
+      }
+      if (qty < s.min || qty > s.max) {
+        setStatus(`Quantity ${s.min} से ${s.max} के बीच होनी चाहिए।`);
+        return;
+      }
+
+      const cost = (qty / 1000) * Number(s.rate);
+      if (balance < cost) {
+        setStatus(`बैलेंस कम है! ज़रूरी: ₹${cost.toFixed(2)}, उपलब्ध: ₹${balance.toFixed(2)}। पहले Haquedeepika@fam पर पेमेंट करके बैलेंस जोड़ें।`);
+        return;
+      }
+
+      let supplierOrderId = null;
+      let orderStatus = "Pending (Local)";
+
+      if (CONFIG.API_KEY && CONFIG.API_KEY !== "YOUR_SOCIALFANSS_API_KEY") {
+        try {
+          const apiRes = await callSupplierApi({
+            action: "add",
+            service: s.id,
+            link: link,
+            quantity: qty
+          });
+          if (apiRes && apiRes.order) {
+            supplierOrderId = apiRes.order;
+            orderStatus = "Sent to Supplier";
+          } else {
+            setStatus("Supplier API Reply:\n" + JSON.stringify(apiRes, null, 2));
+          }
+        } catch (err) {
+          orderStatus = "Queued (CORS/Direct Blocked)";
+        }
+      }
+
+      balance -= cost;
+      const newOrder = {
+        id: Math.floor(1000 + Math.random() * 9000),
+        supplierOrderId,
+        serviceId: s.id,
+        serviceName: s.name,
+        link,
+        quantity: qty,
+        amount: cost,
+        status: orderStatus,
+        refillId: null
+      };
+
+      orders.unshift(newOrder);
+      saveState();
+      linkInput.value = "";
+      setStatus(`ऑर्डर #${newOrder.id} लग गया! कटा बैलेंस: ₹${cost.toFixed(2)} | Status: ${orderStatus}`);
+    });
+
+    serviceSelect.addEventListener("change", updateSummary);
+    qtyInput.addEventListener("input", updateSummary);
+
+    function renderAll() {
+      renderServices();
+      renderOrders();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
